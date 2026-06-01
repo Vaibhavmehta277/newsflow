@@ -14,7 +14,7 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 const parser = new Parser({
-  timeout: 8000,
+  timeout: 5000,
   headers: {
     "User-Agent": UA,
     Accept:
@@ -606,7 +606,7 @@ export async function fetchAllFeeds(forceRefresh = false): Promise<Article[]> {
     return cachedArticles;
   }
 
-  const BATCH_SIZE = 5;
+  const BATCH_SIZE = 8;
   const allArticles: Article[] = [];
 
   // Fetch RSS sources and YouTube in parallel

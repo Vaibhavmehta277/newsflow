@@ -90,9 +90,12 @@ export default function Home() {
     }
   }, []);
 
+  const hasLoadedRef = useRef(false);
+
   useEffect(() => {
-    if (status === "authenticated") {
-      fetchArticles();
+    if (status === "authenticated" && !hasLoadedRef.current) {
+      hasLoadedRef.current = true;
+      fetchArticles(true);
     }
   }, [status, fetchArticles]);
 
