@@ -4,8 +4,90 @@
     {
       "name": "newsflow",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "dev", "-p", "3001"],
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3001"
+      ],
       "port": 3001
+    },
+    {
+      "name": "mia",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/mia-agent-preview",
+        "run",
+        "dev",
+        "--",
+        "/private/tmp/mia-agent-preview",
+        "--port",
+        "5192",
+        "--strictPort"
+      ],
+      "port": 5192
+    },
+    {
+      "name": "autosite",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/auto-agents-site",
+        "run",
+        "dev",
+        "--",
+        "/private/tmp/auto-agents-site",
+        "--port",
+        "5193",
+        "--strictPort"
+      ],
+      "port": 5193
+    },
+    {
+      "name": "gos-staging",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/vaibhavmehta/Downloads/Smallest/growth-os-staging",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3002"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "inbox-health",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/vaibhavmehta/growthos-inbox-health && env -u SMARTLEAD_API_KEY -u INBOXKIT_API_KEY npm run dev"
+      ],
+      "port": 3111
+    },
+    {
+      "name": "gos-audit-fixes",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/private/tmp/claude-501/-Users-vaibhavmehta-Downloads-Smallest-the-newsflow/d23f8f1b-4712-4503-abea-737bd5a6cfc1/scratchpad/growth-os",
+        "start",
+        "--",
+        "-p",
+        "3005"
+      ],
+      "port": 3005
+    },
+    {
+      "name": "ih-qa",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /Users/vaibhavmehta/growthos-inbox-health && env -u SMARTLEAD_API_KEY -u INBOXKIT_API_KEY DASHBOARD_TOKEN=qa-throwaway-token npm run dev -- -p 3114"
+      ],
+      "port": 3114
     }
   ]
 }
